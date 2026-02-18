@@ -1,0 +1,12 @@
+@model Mission07_Neish.Models.Movie
+
+@{
+    ViewData["Title"] = "Movie Saved";
+}
+
+<div class="text-center">
+    <h1 class="display-5">Movie Saved</h1>
+    <p class="lead">@Model.Title has been added to the collection.</p>
+    <a asp-controller="Movies" asp-action="Create" class="btn btn-outline-primary">Add Another</a>
+    <a asp-controller="Movies" asp-action="Index" class="btn btn-primary ms-2">View Collection</a>
+</div>

@@ -1,0 +1,54 @@
+@model List<Mission07_Neish.Models.Movie>
+@using System.Collections.Generic
+
+@{
+    ViewData["Title"] = "Movie Collection";
+}
+
+@{
+    var categoryNames = ViewBag.CategoryNameById as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="display-5 mb-0">Movie Collection</h1>
+    <a asp-action="Create" class="btn btn-primary">Add Movie</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle shadow-sm">
+        <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Year</th>
+            <th>Director</th>
+            <th>Rating</th>
+            <th>Edited</th>
+            <th>Copied to Plex</th>
+            <th>Lent To</th>
+            <th>Notes</th>
+            <th class="text-center">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Title</td>
+                <td>@(movie.CategoryId.HasValue && categoryNames.TryGetValue(movie.CategoryId.Value, out var categoryName) ? categoryName : "-")</td>
+                <td>@movie.Year</td>
+                <td>@movie.Director</td>
+                <td>@movie.Rating</td>
+                <td>@(movie.Edited.HasValue ? (movie.Edited.Value ? "Yes" : "No") : "N/A")</td>
+                <td>@(movie.CopiedToPlex.HasValue ? (movie.CopiedToPlex.Value ? "Yes" : "No") : "N/A")</td>
+                <td>@(string.IsNullOrWhiteSpace(movie.LentTo) ? "-" : movie.LentTo)</td>
+                <td>@(string.IsNullOrWhiteSpace(movie.Notes) ? "-" : movie.Notes)</td>
+                <td class="text-center">
+                    <a asp-action="Edit" asp-route-id="@movie.MovieId" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@movie.MovieId" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
